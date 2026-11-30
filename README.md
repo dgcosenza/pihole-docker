@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/pihole-docker?logo=github)](https://github.com/dgcosenza/pihole-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/pihole?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/pihole)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/pihole/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/pihole)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/pihole-docker/pkgs/container/pihole)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/pihole-docker/pkgs/container/pihole)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/pihole-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-EUPL--1.2-green?logo=opensourceinitiative&logoColor=white)](https://github.com/pi-hole/pi-hole/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/pihole-docker?logo=github)](https://github.com/dgcosenza/pihole-docker/issues)
@@ -33,6 +33,7 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 
 - **Docker Hub:** [`dgcosenza/pihole`](https://hub.docker.com/r/dgcosenza/pihole)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/pihole`](https://github.com/dgcosenza/pihole-docker/pkgs/container/pihole) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/pihole`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/pihole-docker`](https://github.com/dgcosenza/pihole-docker)
 - **Upstream Application:** [`pi-hole/pi-hole`](https://github.com/pi-hole/pi-hole) / [`pi-hole/FTL`](https://github.com/pi-hole/FTL) (`EUPL-1.2`), [`pi-hole/web`](https://github.com/pi-hole/web) (`MIT`)
 
@@ -64,6 +65,7 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/pihole@sha256:a42617e1c74ec1805f00b96f5fadeea51f5b57289fe3a25ae5ee6165bb30f699` |
 | GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:a42617e1c74ec1805f00b96f5fadeea51f5b57289fe3a25ae5ee6165bb30f699` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:a42617e1c74ec1805f00b96f5fadeea51f5b57289fe3a25ae5ee6165bb30f699` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (36 upstream-unfixed) |
 

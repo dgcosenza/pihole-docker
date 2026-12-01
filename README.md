@@ -33,7 +33,7 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 
 - **Docker Hub:** [`dgcosenza/pihole`](https://hub.docker.com/r/dgcosenza/pihole)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/pihole`](https://github.com/dgcosenza/pihole-docker/pkgs/container/pihole) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/pihole`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/pihole`](https://gitlab.com/dgcosenza/containers/container_registry/13089921) (identical signed digest)
 - **Source Repository:** [`dgcosenza/pihole-docker`](https://github.com/dgcosenza/pihole-docker)
 - **Upstream Application:** [`pi-hole/pi-hole`](https://github.com/pi-hole/pi-hole) / [`pi-hole/FTL`](https://github.com/pi-hole/FTL) (`EUPL-1.2`), [`pi-hole/web`](https://github.com/pi-hole/web) (`MIT`)
 
@@ -45,7 +45,7 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 
 - **Full behavioral parity:** Same environment variables (`FTLCONF_*`, `WEBPASSWORD_FILE`, `PIHOLE_UID`/`PIHOLE_GID`), same volumes (`/etc/pihole`, `/etc/dnsmasq.d`, `/var/log/pihole`), same ports, same healthcheck, and same unprivileged `pihole` (`1000:1000`) FTL runtime account.
 - **Debian 13 (`trixie-slim`) underneath:** Uses glibc and daily `apt-get upgrade` security updates instead of Alpine/musl, with only a minimal two-hunk patch (`patches/0001-debian-gnu-userland.patch`) adapting `ADDITIONAL_PACKAGES` and `cron`.
-- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, dual-registry publishing, and signed GitHub Releases.
+- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
 ---
 
@@ -76,7 +76,7 @@ Currently tracked upstream-unfixed findings (no fix released): `CVE-2019-16224`,
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/pihole`) and **GHCR** (`ghcr.io/dgcosenza/pihole`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/pihole-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/pihole`), **GHCR** (`ghcr.io/dgcosenza/pihole`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/pihole`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/pihole-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -91,6 +91,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/pih
 image: dgcosenza/pihole:2026.11.0@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/pihole:2026.11.0@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/pihole:2026.11.0@sha256:<digest>
 ```
 
 ---
@@ -212,7 +214,7 @@ Queries FTL directly on its configured DNS port for `pi.hole` and fails closed w
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -227,6 +229,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/pihole-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/pihole:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/pihole-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/pihole:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -295,7 +303,7 @@ docker buildx build \
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; resolves the latest `docker-pi-hole`, Core, Web, FTL (verifying both `amd64` and `arm64` checksums), PADD, `macvendor.db`, and `debian:trixie-slim` digest via the authenticated GitHub API; diffs against `versions.json` and emits `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Builds natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule and full `apt-get upgrade` on Debian 13.
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/pihole-docker/blob/main/tests/smoke.sh) natively on both architectures, enforces the strict **Dive** efficiency gate (`>= 95%`, `<= 5%` wasted), generates **Syft** SPDX + CycloneDX SBOMs per arch, and gates publication on **0 fixable findings of any severity** in both **Trivy** and **Grype** (SBOM scan).
-4. **Dual-registry publish & signing:** Assembles the multi-arch OCI index on **GHCR** (`ghcr.io/dgcosenza/pihole`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/pihole`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; keyless-signs digests and attaches SPDX/CycloneDX SBOM attestations via **Cosign** OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums, Cosign bundle, and SBOMs.
+4. **Multi-registry publish & signing:** Assembles the multi-arch OCI index on **GHCR** (`ghcr.io/dgcosenza/pihole`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/pihole`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/pihole`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; keyless-signs digests and attaches SPDX/CycloneDX SBOM attestations via **Cosign** OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums, Cosign bundle, and SBOMs.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`), then syncs the Docker Hub repository overview and short description.
 6. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and automatically closes it on the next green run.
 

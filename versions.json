@@ -27,9 +27,9 @@
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
   "build_date": "2026-12-01",
-  "built_at_utc": "2026-12-01T21:18:17Z",
-  "image_digest": "dgcosenza/pihole@sha256:f34761f2f69c684e265a4664753f6ecd2dcf48ca95611861186a25e80540b37f",
-  "ghcr_digest": "ghcr.io/dgcosenza/pihole@sha256:f34761f2f69c684e265a4664753f6ecd2dcf48ca95611861186a25e80540b37f",
+  "built_at_utc": "2026-12-01T23:44:05Z",
+  "image_digest": "dgcosenza/pihole@sha256:ff01b98e9538e0a9da3251e9aa75ff37f644e9be7af7985a8d18cd4604e9a001",
+  "ghcr_digest": "ghcr.io/dgcosenza/pihole@sha256:ff01b98e9538e0a9da3251e9aa75ff37f644e9be7af7985a8d18cd4604e9a001",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2019-16224",

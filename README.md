@@ -62,14 +62,14 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 102.7 MB, arm64: 103.4 MB` |
-| Last verified build (UTC) | `2026-12-01` |
-| Published multi-arch digest | `dgcosenza/pihole@sha256:ff01b98e9538e0a9da3251e9aa75ff37f644e9be7af7985a8d18cd4604e9a001` |
-| GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:ff01b98e9538e0a9da3251e9aa75ff37f644e9be7af7985a8d18cd4604e9a001` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:ff01b98e9538e0a9da3251e9aa75ff37f644e9be7af7985a8d18cd4604e9a001` |
+| Last verified build (UTC) | `2026-12-03` |
+| Published multi-arch digest | `dgcosenza/pihole@sha256:4ac75c25b24508a885024fcc2ac29c22115a41c3938398a36bdf6417f9094c8c` |
+| GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:4ac75c25b24508a885024fcc2ac29c22115a41c3938398a36bdf6417f9094c8c` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:4ac75c25b24508a885024fcc2ac29c22115a41c3938398a36bdf6417f9094c8c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (36 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (37 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2019-16224`, `CVE-2019-16225`, `CVE-2019-16226`, `CVE-2019-16227`, `CVE-2019-16228`, `CVE-2025-69720`, `CVE-2026-105437`, `CVE-2026-107494`, `CVE-2026-111760`, `CVE-2026-113351` (+26 more in CI artifacts).
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2019-16224`, `CVE-2019-16225`, `CVE-2019-16226`, `CVE-2019-16227`, `CVE-2019-16228`, `CVE-2025-69720`, `CVE-2026-105437`, `CVE-2026-107494`, `CVE-2026-111760`, `CVE-2026-113351` (+27 more in CI artifacts).
 <!-- versions:end -->
 
 ---

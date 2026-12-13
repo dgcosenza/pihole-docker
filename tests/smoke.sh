@@ -47,12 +47,12 @@ test "$(docker inspect -f '{{.State.Health.Status}}' "$NAME")" = "healthy"
 echo "== non-root service account and FTL user"
 test "$(docker exec "$NAME" id -u pihole)" = "1000"
 test "$(docker exec "$NAME" id -g pihole)" = "1000"
-docker exec "$NAME" sh -c 'ps -o user,args -C pihole-FTL' | grep -q '^pihole'
+docker exec "$NAME" sh -c 'ps -o user,args -C pihole-FTL' | grep '^pihole' >/dev/null
 
 echo "== DNS answers"
-docker exec "$NAME" dig +short +norecurse @127.0.0.1 pi.hole | grep -q '^127.0.0.1$'
+docker exec "$NAME" dig +short +norecurse @127.0.0.1 pi.hole | grep '^127.0.0.1$' >/dev/null
 docker exec "$NAME" dig +short +time=5 +tries=2 @127.0.0.1 example.com \
-  | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'
+  | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' >/dev/null
 
 echo "== web interface"
 code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "http://127.0.0.1:${WEB_PORT}/admin/")"

@@ -63,9 +63,9 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 102.7 MB, arm64: 103.4 MB` |
 | Last verified build (UTC) | `2026-12-13` |
-| Published multi-arch digest | `dgcosenza/pihole@sha256:5a4ae36845847f998dea05909c95e3c570f0911a9037b325dfd1e1d71183e08f` |
-| GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:5a4ae36845847f998dea05909c95e3c570f0911a9037b325dfd1e1d71183e08f` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:5a4ae36845847f998dea05909c95e3c570f0911a9037b325dfd1e1d71183e08f` |
+| Published multi-arch digest | `dgcosenza/pihole@sha256:ef2130d43319bd193685935e8a0527fb44dfc944b55cd44fe675c2f0dc907850` |
+| GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:ef2130d43319bd193685935e8a0527fb44dfc944b55cd44fe675c2f0dc907850` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:ef2130d43319bd193685935e8a0527fb44dfc944b55cd44fe675c2f0dc907850` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (35 upstream-unfixed) |
 

@@ -14,8 +14,7 @@ packaging, while the image version tracks the upstream Pi-hole release.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
 - Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (36 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pihole@sha256:47f92e6eddad59a4939daf0a4fdd60d4f7d1649529ec2adc59a9a49751cfbbb5` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pihole@sha256:966fa4538338cf3866eb516b4dc64d0b3a622c79fb4ea1a71d543249f9850929` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ## [2026.11.0] - 2026-12-14
 
 ### Automated Daily Build

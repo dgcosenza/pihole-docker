@@ -7,15 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/) for the
 packaging, while the image version tracks the upstream Pi-hole release.
 
-## [2026.11.0] - 2026-12-20
+## [2026.12.0] - 2026-12-20
 
 ### Automated Daily Build
-- Verified components: docker-pi-hole `2026.11.0`, pi-hole-core `v6.6`, pi-hole-web `v6.6.1`, pi-hole-ftl `v6.9`, padd `3600b2e03999`, Base OS `Debian 13.8 (trixie-slim)`.
+- Verified components: docker-pi-hole `2026.12.0`, pi-hole-core `v6.7`, pi-hole-web `v6.6.2`, pi-hole-ftl `v6.9.1`, padd `3600b2e03999`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
-- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
+- Upstream changes:
+  - This release includes FTL v6.9.1, Core v6.7 and Web v6.6.2. Together with the fix to the image itself, they address 21 security advisories (credit to the reporters named):
+  - **High**
+  - **FTL: unauthenticated crash through deeply nested JSON** ([GHSA-x9cg-8x46-m9cp](https://github.com/pi-hole/FTL/security/advisories/GHSA-x9cg-8x46-m9cp), CVSS 7.5): every API re...
+  - **FTL: session IDs in the debug log** ([GHSA-6c3v-crx4-3m84](https://github.com/pi-hole/FTL/security/advisories/GHSA-6c3v-crx4-3m84), CVSS 7.5): with `debug.api` enabled, sessio...
+  - **FTL: root following a symlink in `/etc/pihole`** ([GHSA-6pg7-pmq5-4h96](https://github.com/pi-hole/FTL/security/advisories/GHSA-6pg7-pmq5-4h96), CVSS 7.3): `pihole-FTL --confi...
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (40 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pihole@sha256:c2e0a4dc2104877b7b1dfb03b1a4794fc7680b339190dae18991432d90bd4003` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pihole@sha256:03687c90c6c0ea4f4eca56122d1362790e7e8622ed9afbcdd23431c272019357` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ## [2026.11.0] - 2026-12-19
 
 ### Automated Daily Build

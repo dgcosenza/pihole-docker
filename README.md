@@ -64,19 +64,12 @@ A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** conta
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 102.8 MB, arm64: 103.4 MB` |
-| Last verified build (UTC) | `2026-12-20` |
-| Published multi-arch digest | `dgcosenza/pihole@sha256:03687c90c6c0ea4f4eca56122d1362790e7e8622ed9afbcdd23431c272019357` |
-| GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:03687c90c6c0ea4f4eca56122d1362790e7e8622ed9afbcdd23431c272019357` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:03687c90c6c0ea4f4eca56122d1362790e7e8622ed9afbcdd23431c272019357` |
+| Last verified build (UTC) | `2026-12-21` |
+| Published multi-arch digest | `dgcosenza/pihole@sha256:ab1ffad7d30b5502088a47c09e217d9898b8cd2f012eb12a86d0974dc8e4a215` |
+| GHCR mirror | `ghcr.io/dgcosenza/pihole@sha256:ab1ffad7d30b5502088a47c09e217d9898b8cd2f012eb12a86d0974dc8e4a215` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pihole@sha256:ab1ffad7d30b5502088a47c09e217d9898b8cd2f012eb12a86d0974dc8e4a215` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (40 upstream-unfixed) |
-
-**Recent upstream changes:**
-- This release includes FTL v6.9.1, Core v6.7 and Web v6.6.2. Together with the fix to the image itself, they address 21 security advisories (credit to the reporters named):
-- **High**
-- **FTL: unauthenticated crash through deeply nested JSON** ([GHSA-x9cg-8x46-m9cp](https://github.com/pi-hole/FTL/security/advisories/GHSA-x9cg-8x46-m9cp), CVSS 7.5): every API re...
-- **FTL: session IDs in the debug log** ([GHSA-6c3v-crx4-3m84](https://github.com/pi-hole/FTL/security/advisories/GHSA-6c3v-crx4-3m84), CVSS 7.5): with `debug.api` enabled, sessio...
-- **FTL: root following a symlink in `/etc/pihole`** ([GHSA-6pg7-pmq5-4h96](https://github.com/pi-hole/FTL/security/advisories/GHSA-6pg7-pmq5-4h96), CVSS 7.3): `pihole-FTL --confi...
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2019-16224`, `CVE-2019-16225`, `CVE-2019-16226`, `CVE-2019-16227`, `CVE-2019-16228`, `CVE-2025-69720`, `CVE-2026-105437`, `CVE-2026-111760`, `CVE-2026-113351`, `CVE-2026-114466` (+30 more in CI artifacts).
 <!-- versions:end -->

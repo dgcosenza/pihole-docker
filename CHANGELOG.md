@@ -13,9 +13,8 @@ packaging, while the image version tracks the upstream Pi-hole release.
 - Verified components: docker-pi-hole `2026.12.0`, pi-hole-core `v6.7`, pi-hole-web `v6.6.2`, pi-hole-ftl `v6.9.1`, padd `3600b2e03999`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
 - Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
-- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (40 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pihole@sha256:0a89bc2a614616006166b6329c1dd4f35bf4a7a679eb8f10cdb3656b4b637cea` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (42 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pihole@sha256:a70217f24e012299d986e30bb1d8c526f9ff880a6b53b9bbfc452166d944a319` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ## [2026.12.0] - 2026-12-21
 
 ### Automated Daily Build

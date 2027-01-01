@@ -1,1 +1,1 @@
-Hardened Debian 13 build of Pi-hole v6 (FTL+Core+Web), drop-in for pihole/pihole.
+Pi-hole v6 network-wide DNS ad & tracker blocker + local DNS server. Hardened Debian 13, 0 CVEs.

@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Networking, DNS & VPN):** Network-wide DNS sinkhole and local DNS/DHCP server (Pi-hole v6) that blocks ads, trackers, and malicious domains across every device on your network.
+
 A hardened, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** container image of [Pi-hole v6](https://pi-hole.net/) (Core, Web, FTL, PADD, and the official `docker-pi-hole` entrypoint), maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/pihole`](https://hub.docker.com/r/dgcosenza/pihole)
@@ -87,7 +89,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/pih
 | `<version>` (e.g. `2026.11.0`) | Moving | Latest verified Debian 13 security rebuild of that `docker-pi-hole` release. |
 | `latest` | Moving | Latest verified build tracking the newest official Pi-hole release. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Always pin by immutable digest:
 
@@ -181,7 +183,7 @@ Bind DNS to the interfaces you serve rather than `0.0.0.0`, unless host firewall
 | `FTLCONF_dns_rateLimit_count` | `1000` | Queries per client per interval (`0` disables behind NAT) |
 | `FTLCONF_dns_rateLimit_interval` | `60` | Rate-limit window in seconds |
 | `FTLCONF_dns_revServers` | *(unset)* | Conditional forwarding, e.g. `true,192.0.2.0/24,192.0.2.1,lan` |
-| `FTLCONF_*` | — | Any FTL setting mapped to dotted `pihole.toml` keys |
+| `FTLCONF_*` | - | Any FTL setting mapped to dotted `pihole.toml` keys |
 | `PIHOLE_UID` / `PIHOLE_GID` | `1000` / `1000` | Remap service account IDs at start to match host volume ownership |
 | `DNSMASQ_USER` | `pihole` | Unprivileged account FTL drops to |
 | `FTL_CMD` | `no-daemon` | FTL invocation mode |
@@ -326,8 +328,8 @@ docker buildx build \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, patch, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/pihole-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — Pi-hole (`upstream: EUPL-1.2`):** Pi-hole Core, FTL, `docker-pi-hole`, and PADD are licensed under the [European Union Public License v1.2 (`EUPL-1.2`)](https://github.com/pi-hole/pi-hole/blob/master/LICENSE); Pi-hole Web is licensed under the [MIT License](https://github.com/pi-hole/web/blob/master/LICENSE).
+- **Container packaging, patch, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/pihole-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - Pi-hole (`upstream: EUPL-1.2`):** Pi-hole Core, FTL, `docker-pi-hole`, and PADD are licensed under the [European Union Public License v1.2 (`EUPL-1.2`)](https://github.com/pi-hole/pi-hole/blob/master/LICENSE); Pi-hole Web is licensed under the [MIT License](https://github.com/pi-hole/web/blob/master/LICENSE).
 
 Full notices are preserved inside the image (`/usr/share/doc/pihole-notices/`) and in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/pihole-docker/blob/main/THIRD-PARTY-NOTICES.md). Pi-hole is a trademark of the Pi-hole project; this image is an independent build and is not endorsed by the Pi-hole project.
 
